@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>First Nations Voices | Year 9 English - McKinnon Secondary College</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ochre: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        },
+                        terracotta: {
+                            50: '#fdf4f2',
+                            100: '#fae5e1',
+                            500: '#d95338',
+                            600: '#c0392b',
+                            700: '#9e2a1b',
+                            800: '#7e2216',
+                            900: '#641d14',
+                        },
+                        eucalyptus: {
+                            50: '#f0f7f4',
+                            100: '#d9eae2',
+                            600: '#2d6a4f',
+                            700: '#1b4332',
+                            800: '#143426',
+                        },
+                        bark: {
+                            DEFAULT: '#2c221e',
+                            light: '#42352f',
+                            dark: '#1a1310'
+                        },
+                        sand: '#fbf7f0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom First Nations Earth & Dot Pattern Accents */
+        body {
+            background-color: #fbf7f0;
+            color: #2c221e;
+            background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#b45309 0.75px, #fbf7f0 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        .art-border-top {
+            border-top: 5px solid;
+            border-image: linear-gradient(to right, #b45309, #d95338, #2d6a4f, #b45309) 1;
+        }
+
+        .earth-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(180, 83, 9, 0.2);
+            box-shadow: 0 4px 20px -2px rgba(44, 34, 30, 0.06);
+        }
+
+        .dot-pattern {
+            background-image: radial-gradient(rgba(180, 83, 9, 0.18) 1.5px, transparent 1.5px);
+            background-size: 12px 12px;
+        }
+
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background-color: #2c221e;
+            color: #fde68a;
+            border-bottom: 4px solid #d95338;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased text-slate-800">
+
+    <!-- Header Banner -->
+    <header class="bg-bark text-sand border-b-4 border-ochre-700 relative shadow-lg overflow-hidden">
+        <div class="absolute inset-0 opacity-10 dot-pattern pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-ochre-800/60 text-ochre-200 text-xs font-semibold px-3 py-1 rounded-full border border-ochre-600/40 mb-2">
+                    <i class="fa-solid fa-graduation-cap text-amber-400"></i> McKinnon Secondary College • Year 9 English
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-serif">
+                    First Nations Voices
+                </h1>
+                <p class="mt-2 text-sm sm:text-base text-ochre-100/90 max-w-2xl font-light">
+                    Exploring identity, connection to Country, language preservation, and historical truths through Aboriginal and Torres Strait Islander perspectives.
+                </p>
+            </div>
+            <div class="hidden md:flex flex-col items-end text-right border-l border-ochre-800/80 pl-6">
+                <span class="text-xs uppercase tracking-widest text-ochre-300 font-bold">Curriculum Unit</span>
+                <span class="text-lg font-serif italic text-amber-100">Deep Listening & Respect</span>
+                <span class="text-xs text-amber-200/70 mt-1"><i class="fa-solid fa-book-open mr-1"></i> Hard-Copy Booklet Companion</span>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="bg-bark-dark border-t border-bark-light/40">
+            <div class="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
+                <nav class="flex flex-wrap sm:flex-nowrap justify-center sm:justify-start space-x-1 sm:space-x-2 py-2 overflow-x-auto" aria-label="Tabs">
+                    <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active px-4 py-3 text-xs sm:text-sm font-bold rounded-t-lg flex items-center gap-2 text-amber-100 hover:bg-bark-light">
+                        <i class="fa-solid fa-hands-holding text-ochre-600"></i>
+                        <span>1. Wominjeka</span>
+                    </button>
+                    <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold rounded-t-lg flex items-center gap-2 text-amber-100 hover:bg-bark-light">
+                        <i class="fa-solid fa-mountain-sun text-ochre-600"></i>
+                        <span>2. Country</span>
+                    </button>
+                    <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold rounded-t-lg flex items-center gap-2 text-amber-100 hover:bg-bark-light">
+                        <i class="fa-solid fa-comments text-ochre-600"></i>
+                        <span>3. Language & Culture</span>
+                    </button>
+                    <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold rounded-t-lg flex items-center gap-2 text-amber-100 hover:bg-bark-light">
+                        <i class="fa-solid fa-heart-crack text-ochre-600"></i>
+                        <span>4. Stolen Generations</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==========================================
+             TAB 1: WOMINJEKA
+             ========================================== -->
+        <section id="tab1" class="tab-content space-y-8">
+            
+            <!-- Acknowledgement Card -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8 art-border-top">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="p-3 bg-ochre-100 text-ochre-800 rounded-xl text-xl">
+                        <i class="fa-solid fa-feather"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-ochre-700">Cultural Foundation</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-bark font-serif">Acknowledgement of Country</h2>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/90 border-l-4 border-ochre-600 p-4 sm:p-5 rounded-r-xl mb-6 text-slate-800 text-sm sm:text-base leading-relaxed space-y-2">
+                    <p class="font-semibold text-bark">
+                        The City of Glen Eira is located on the traditional lands of the Boon Wurrung / Bunurong people of the Kulin Nation, with the local area traditionally inhabited by the Yalukut Weelam clan.
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-700 pt-1">
+                        <li><strong>Traditional Owners:</strong> Boon Wurrung / Bunurong and Wurundjeri Woi Wurrung peoples of the Kulin Nation.</li>
+                        <li><strong>Meaning of "Wominjeka":</strong> A Woi-wurrung word meaning "welcome" or a request to "come with purpose" used by Traditional Owners to greet visitors.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/80 p-6 rounded-xl border border-amber-200/80 shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-5 text-ochre-800 text-9xl font-serif pointer-events-none">”</div>
+                    <p class="text-base sm:text-lg text-slate-800 leading-relaxed font-serif italic relative z-10">
+                        "We acknowledge the Traditional Owners of Country throughout Australia and acknowledge their continuing connection to land, waters and community. We recognise Aboriginal and Torres Strait Islander Peoples as the world's oldest continuous culture, and that these communities have been teaching and learning for thousands of years. We pay our respects to the people, the cultures and the Elders past and present, as well as to any and all First Nations Peoples in our learning community."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Video Activity Box -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8 art-border-top">
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus-700 bg-eucalyptus-100 px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-circle-play mr-1"></i> Video Activity
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-bark mt-2 font-serif">
+                            Watch: Welcome to Country with Jude Barlow
+                        </h3>
+                    </div>
+                    <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 w-max">
+                        AIATSIS Presentation
+                    </span>
+                </div>
+
+                <p class="text-slate-700 mb-6 text-sm sm:text-base">
+                    Activity — Watch the video from The Australian Institute of Aboriginal and Torres Strait Islander Studies (AIATSIS) featuring <strong>Jude Barlow</strong>, Ngunnawal elder.
+                </p>
+
+                <!-- Video Poster Card -->
+                <div class="space-y-3 mb-6">
+                    <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-bark aspect-video group">
+                        <img src="https://img.youtube.com/vi/vQ0MbnY0DO0/hqdefault.jpg" alt="Welcome to Country video thumbnail" class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition duration-300 group-hover:scale-105 transform">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/30 to-transparent flex flex-col justify-between p-4 sm:p-6">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-red-700/90 text-white text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+                                    <i class="fa-brands fa-youtube text-white"></i> AIATSIS Presentation
+                                </span>
+                            </div>
+                            <div class="text-center my-auto">
+                                <a href="https://www.youtube.com/watch?v=vQ0MbnY0DO0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl hover:scale-105 transform group/btn">
+                                    <i class="fa-solid fa-play text-xl group-hover/btn:scale-110 transition"></i>
+                                    <span class="text-base sm:text-lg">Watch Video on YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                            <div class="text-xs text-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 backdrop-blur-md bg-black/40 px-3 py-2 rounded-xl border border-white/10">
+                                <span><i class="fa-solid fa-video text-green-400 mr-1"></i> Official AIATSIS Educational Resource</span>
+                                <span class="font-semibold text-amber-300">Jude Barlow • Ngunnawal Elder</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reflection Prompt Box -->
+                <div class="bg-amber-50/90 border-l-4 border-ochre-700 p-4 sm:p-5 rounded-r-xl shadow-sm flex items-start gap-3">
+                    <i class="fa-solid fa-circle-question text-ochre-700 text-lg mt-0.5"></i>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-ochre-800 font-bold mb-1">Reflection Question</span>
+                        <p class="text-slate-800 text-sm sm:text-base font-semibold leading-relaxed">
+                            Why is it important to recognise Traditional Owners and acknowledge their ongoing connection to Country?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 1 Navigation Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-amber-200/80">
+                <button onclick="scrollToTop()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-bark font-semibold text-sm transition-all shadow-sm hover:scale-105 transform">
+                    <i class="fa-solid fa-arrow-up text-ochre-700"></i>
+                    <span>Back to Top</span>
+                </button>
+                <button onclick="switchTab('tab2')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-bark hover:bg-bark-light text-amber-200 font-bold text-sm transition-all shadow-md hover:scale-105 transform group">
+                    <span>Next Module: 2. Country</span>
+                    <i class="fa-solid fa-arrow-right text-ochre-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 2: COUNTRY
+             ========================================== -->
+        <section id="tab2" class="tab-content hidden space-y-8">
+            
+            <!-- Intro Video at the top -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8 art-border-top">
+                <span class="text-xs font-bold uppercase tracking-wider text-ochre-800 bg-ochre-100 px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-film mr-1"></i> Intro Video
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bark mt-2 mb-4 font-serif">Understanding Country</h2>
+                
+                <div class="space-y-3 mb-2">
+                    <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-bark aspect-video group">
+                        <img src="https://img.youtube.com/vi/_UpcEPxUQXI/hqdefault.jpg" alt="Understanding Country video thumbnail" class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition duration-300 group-hover:scale-105 transform">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/30 to-transparent flex flex-col justify-between p-4 sm:p-6">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-red-700/90 text-white text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+                                    <i class="fa-brands fa-youtube text-white"></i> Educational Video
+                                </span>
+                            </div>
+                            <div class="text-center my-auto">
+                                <a href="https://www.youtube.com/watch?v=_UpcEPxUQXI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl hover:scale-105 transform group/btn">
+                                    <i class="fa-solid fa-play text-xl group-hover/btn:scale-110 transition"></i>
+                                    <span class="text-base sm:text-lg">Watch Video on YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                            <div class="text-xs text-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 backdrop-blur-md bg-black/40 px-3 py-2 rounded-xl border border-white/10">
+                                <span><i class="fa-solid fa-tree text-green-400 mr-1"></i> Cultural Context</span>
+                                <span class="font-semibold text-amber-300">Connection to Country</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What is 'Country'? Card -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bark mb-4 font-serif border-b pb-3 border-amber-200">What is 'Country'?</h2>
+
+                <blockquote class="bg-terracotta-50 border-l-4 border-terracotta-600 p-4 rounded-r-xl my-4 italic text-slate-800 text-base sm:text-lg font-serif">
+                    “Country is a word for all the values, places, resources, stories and cultural obligations associated with that area and its features.”
+                    <footer class="text-xs text-terracotta-800 font-sans font-bold mt-2 not-italic">— Professor Mick Dodson</footer>
+                </blockquote>
+
+                <div class="prose max-w-none text-slate-700 space-y-4 text-sm sm:text-base leading-relaxed">
+                    <p>
+                        To begin to understand the importance of Country to Aboriginal and Torres Strait Islander peoples, we have to grasp that the term means so much more than land, earth, sea, or sky.
+                    </p>
+                    <p>
+                        Rather, a connection to Country is better explained as a sense of belonging and identity to the original people of Australia. That connection to Country and land is deeply spiritual, a relationship formed in the footsteps of ancestors.
+                    </p>
+                    <p>
+                        For tens of thousands of years Aboriginal and Torres Strait Islander cultures have relied on the land for sustenance and shelter. They treat it as a family member - a living, breathing entity captured in stories, music, and culture.
+                    </p>
+                    <p>
+                        Country doesn't just refer to the physical land Aboriginal communities lie on, but the collection of animals, plants, and people that live there. These connections include seasons, creation spirits, and heritage; Country is a belief system and a home for First Nations people.
+                    </p>
+                    <span class="text-xs text-slate-400 block pt-1 font-semibold">Credit: evolves.com.au</span>
+                </div>
+            </div>
+
+            <!-- 'country' vs 'Country' Card -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <h3 class="text-xl sm:text-2xl font-bold text-bark mb-4 font-serif flex items-center gap-2">
+                    <i class="fa-solid fa-quote-left text-ochre-600"></i> 'country' vs 'Country'
+                </h3>
+
+                <div class="bg-amber-50/90 border border-ochre-300 p-5 rounded-2xl shadow-inner space-y-3">
+                    <p class="text-slate-800 text-sm sm:text-base leading-relaxed italic">
+                        "Country in Aboriginal English is not only a common noun but also a proper noun. People talk about Country in the same way that they would talk about a person: they speak to Country, sing to Country, visit Country, worry about Country, feel sorry for Country, and long for Country. People say that Country knows, hears, smells, takes notice, takes care, is sorry or happy. Country is not a generalised or undifferentiated type of place, such as one might indicate with terms like 'spending a day in the country' or 'going up the country'. Rather, Country is a living entity with a yesterday, today and tomorrow, with a consciousness, and a will toward life."
+                    </p>
+                    <p class="text-xs text-ochre-800 font-bold text-right not-italic">
+                        – Rose, D., 1996. <em>Nourishing Terrains: Australian Aboriginal Views of Landscape and Wilderness</em>. Canberra, ACT: Australian Heritage Commission, Canberra, p.7.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-slate-200">
+                    <p class="font-bold text-bark text-sm sm:text-base mb-2">Professor Mick Dodson explains:</p>
+                    <blockquote class="text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border-l-2 border-slate-400 italic">
+                        "When we talk about traditional 'Country'… we mean something beyond the dictionary definition of the word. … we might mean homeland, or tribal or clan area and we might mean more than just a place on the map. For us, Country is a word for all the values, places, resources, stories and cultural obligations associated with that area and its features. It describes the entirety of our ancestral domains. While they may all no longer necessarily be the title-holders to land, Aboriginal and Torres Strait Islander Australians are still connected to the Country of their ancestors and most consider themselves the custodians or caretakers of their land."
+                    </blockquote>
+                </div>
+
+                <div class="mt-6 bg-amber-100/60 p-4 rounded-xl border border-amber-300/80 text-bark text-sm font-semibold flex items-start gap-3">
+                    <i class="fa-solid fa-users text-ochre-700 text-lg mt-0.5"></i>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-ochre-800 font-bold">Classroom Task</span>
+                        Discuss these statements as a group. Use the above quotes to support your response.
+                    </div>
+                </div>
+            </div>
+
+            <!-- In My Blood It Runs Extract -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        Documentary Extract
+                    </span>
+                    <span class="text-xs text-slate-500 font-semibold">ABC Education</span>
+                </div>
+                
+                <h3 class="text-xl sm:text-2xl font-bold text-bark font-serif mb-3">
+                    In My Blood It Runs (2019)
+                </h3>
+
+                <p class="text-slate-700 text-sm sm:text-base mb-4 leading-relaxed">
+                    Watch an extract from <em>In My Blood It Runs</em> (2019), a documentary directed by Maya Newell. It follows Dujuan Hoosan, a 10-year-old Arrernte and Garrwa boy growing up in Alice Springs, as he navigates life between his family's cultural knowledge and the Australian school system. The film explores the importance of family, culture, language and connection to Country in shaping Dujuan's identity and wellbeing.
+                </p>
+
+                <p class="text-slate-800 text-sm sm:text-base mb-6 leading-relaxed bg-amber-50/80 p-4 rounded-xl border border-amber-200">
+                    Dujuan lives in Alice Springs so he can access schooling, but his grandmother's Country is in Sandy Bore, a remote community where his family has deep cultural connections. This video extract captures Dujuan's first video to Sandy Bore in some time, reconnecting him with his family, culture and Country.
+                </p>
+
+                <!-- Media Link Card -->
+                <div class="mb-6 p-4 bg-slate-900 rounded-2xl text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-red-600 rounded-2xl flex items-center justify-center shrink-0 text-2xl font-bold text-white shadow-md">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-amber-300 font-bold uppercase tracking-wider block">ABC Education Clip</span>
+                            <h4 class="font-bold text-base sm:text-lg text-white font-serif">In My Blood It Runs — Connections to Country</h4>
+                            <p class="text-xs text-slate-300">Feature video extract exploring Dujuan's journey back to Country.</p>
+                        </div>
+                    </div>
+                    <a href="https://www.abc.net.au/education/in-my-blood-it-runs-connections-to-country/13810318" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-amber-500 hover:bg-amber-600 text-bark font-bold px-5 py-3 rounded-xl transition text-sm shrink-0 flex items-center justify-center gap-2">
+                        <span>Watch Extract on ABC</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Booklet Questions Box -->
+                <div class="bg-ochre-50/90 border-2 border-ochre-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 text-ochre-800 font-bold text-base">
+                        <i class="fa-solid fa-book-open text-ochre-700"></i>
+                        <span>Booklet Task — In My Blood It Runs Questions (in booklet)</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-4 italic">
+                        Watch the extract and answer the following questions in your hard-copy booklet:
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-800 list-disc list-inside leading-relaxed font-medium">
+                        <li>How does Dujuan's experience help us understand that Country is more than just a physical place?</li>
+                        <li>Based on what you see and hear in the clip, how do you think Dujuan might have felt when he was driving out to his Country for the first time? What makes you think this?</li>
+                        <li>What kinds of things make you feel the same way?</li>
+                        <li>Why do you think Dujuan thrives when he returns to Country to learn from his grandmother and wider family and community?</li>
+                        <li>What do you think Dujuan means when he says, <em>"When I'm out bush my Angangkere [healing power] is straight like a line, but when I am in town my Angangkere is wobbly"</em>?</li>
+                        <li>How might this quote demonstrate the importance of connecting with Country and community when it comes to ensuring educational and socio-emotional wellbeing and empowerment?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Maps of the Land - Songlines -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus-700 bg-eucalyptus-100 px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-compass mr-1"></i> Cultural Knowledge
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bark mt-2 mb-3 font-serif">Maps of the land — Songlines</h2>
+
+                <div class="bg-eucalyptus-50/90 border-l-4 border-eucalyptus-600 p-4 rounded-r-xl mb-6 shadow-sm flex items-start gap-3">
+                    <i class="fa-solid fa-circle-question text-eucalyptus-700 text-lg mt-0.5"></i>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-eucalyptus-800 font-bold mb-1">Key Question</span>
+                        <p class="text-slate-800 text-sm sm:text-base font-semibold leading-relaxed">
+                            How do Song lines or land maps help First Nations Peoples to maintain their connection to Country, culture and ancestors across generations?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-3 mb-4">
+                    <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-bark aspect-video group">
+                        <img src="https://img.youtube.com/vi/kVOG-RKTFIo/hqdefault.jpg" alt="Songlines video thumbnail" class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition duration-300 group-hover:scale-105 transform">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/30 to-transparent flex flex-col justify-between p-4 sm:p-6">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-red-700/90 text-white text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+                                    <i class="fa-brands fa-youtube text-white"></i> What are Songlines?
+                                </span>
+                            </div>
+                            <div class="text-center my-auto">
+                                <a href="https://www.youtube.com/watch?v=kVOG-RKTFIo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl hover:scale-105 transform group/btn">
+                                    <i class="fa-solid fa-play text-xl group-hover/btn:scale-110 transition"></i>
+                                    <span class="text-base sm:text-lg">Watch Songlines Video</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                            <div class="text-xs text-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 backdrop-blur-md bg-black/40 px-3 py-2 rounded-xl border border-white/10">
+                                <span><i class="fa-solid fa-map text-green-400 mr-1"></i> Colin Jones Presentation</span>
+                                <span class="font-semibold text-amber-300">Aboriginal History & Art</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-700 mb-6 italic">
+                    Colin Jones, lecturer in Aboriginal History, talks about his culture, his history and his art.
+                </p>
+
+                <!-- Reading Extract Card -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+                        <h3 class="text-lg sm:text-xl font-bold text-bark font-serif">
+                            Extract: 'The Visitors' by Jane Harrison
+                        </h3>
+                        <span class="text-xs font-bold text-terracotta-700 bg-terracotta-50 px-2.5 py-1 rounded-md border border-terracotta-200">
+                            Read in your booklet
+                        </span>
+                    </div>
+
+                    <div class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 font-serif">
+                        <p>
+                            He bids farewell to his countrymen and departs. Although perhaps sixty-five summers old, Joseph is spritely, but travelling long distances must be done at a moderate pace, especially in this excessive heat. He carries with him a kangaroo pelt, two spears and his shield, which is rather long and cumbersome — three-quarters of his body length, with two eyeholes. It was made further resistant to spears by the heat of a fire, which hardened the timber to a dense crust.
+                        </p>
+                        <p>
+                            For the early part of the journey he travels through a grove of casuarinas, the soft breeze causing them to sigh. He is grateful for the shade, although he does struggle to see underfoot in the dim light. The forest changes. Now he walks through a shady grove of banksias, their trunks deeply fissured and knobbly, their low-hanging branches laden with asymmetrical cones. He's careful not to step on the sharp cones underfoot.
+                        </p>
+                        <p>
+                            As Joseph walks, he observes the world around him. Wherever he goes, he seeks out the language of the natural world to piece together a narrative. What are the birds communicating? How many bees — the small bees with the blue-striped abdomen — are hovering compared to those in the last hot season? What of the cicadas, all thirty-four species of them in this part of the world? His favourite are the blue moon; when they emerge, when they sing, they tell stories about the weather, the climate, the country and its condition.
+                        </p>
+                        <p>
+                            He stops to catch his breath, and small ants begin to climb over his feet. They don't sting, but he sweeps them off.
+                        </p>
+                        <p>
+                            He continues walking. He enters a space recently cleared by a burn, one that occurred during Ngoonungi season, which is signalled by the return of the flying foxes. He notices that the soft shoots of grasses, in clumps like wayward hair, are regreening the ashen soil. Joseph nods approvingly. He knows the country is much more productive after a fire has gone through it. Fire makes hunting easier too, especially for an old man like him: as the animals flee from it, they can be speared. And while the country is burning, the insects are dazed and attract the bush turkeys, making them easy to catch as well.
+                        </p>
+                        <p>
+                            Before long the sky lightens with the sunrise, turning a blood red that contrasts with the unusual charcoal-grey clouds. The sunrise looks beautiful, but it is not benign, Joseph well knows — a red sky in the morning is a warning of harsh conditions to come. Nature is not to be underestimated, nor does it under-promise. It will release its forces as the day transpires, and in its own time.
+                        </p>
+                        <p>
+                            In a clearing he happens upon a group of magpies. It's a flocking zone for the young unpartnered birds, a lazy group of eight or ten. Magpies don't partner until they are five or six cycles of seasons old. He resolves to add that information to the songline for this journey — it is important for people to know. In a territory occupied by a mating pair, the male may well screech and swoop during spring when the chicks are cracking their shells, hence it can be a dangerous area to pass through. But teenage magpies don't swoop, so it's safe for all to pass.
+                        </p>
+                        <p>
+                            Songs, Joseph knows, are a living map of country — where the fresh water is, the good fishing spots, the whereabouts of steep crevices or marshy swamps and all of the other signposts, so you don't get lost or travel the hard way. And all songs are three-dimensional, referring to the stars above and the earth and even under the seas. And the songs are always evolving and being shared. They are maps for all who need them to travel for food, for shelter or, like him, for business. And they are sung, because singing is the more effective way to memorise great swathes of data.
+                        </p>
+                    </div>
+
+                    <!-- Booklet Question Box -->
+                    <div class="mt-6 bg-eucalyptus-50 border-2 border-eucalyptus-600/40 rounded-xl p-4 sm:p-5">
+                        <div class="flex items-center gap-2 text-eucalyptus-800 font-bold text-sm sm:text-base mb-1">
+                            <i class="fa-solid fa-pen-line"></i>
+                            <span>Booklet Task (in booklet)</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 font-medium">
+                            In what ways does the songline act as a 'living map' in the story? How does this help Joseph - and his community - stay connected to Country?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2 Navigation Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-amber-200/80">
+                <button onclick="scrollToTop()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-bark font-semibold text-sm transition-all shadow-sm hover:scale-105 transform">
+                    <i class="fa-solid fa-arrow-up text-ochre-700"></i>
+                    <span>Back to Top</span>
+                </button>
+                <button onclick="switchTab('tab3')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-bark hover:bg-bark-light text-amber-200 font-bold text-sm transition-all shadow-md hover:scale-105 transform group">
+                    <span>Next Module: 3. Language & Culture</span>
+                    <i class="fa-solid fa-arrow-right text-ochre-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 3: LANGUAGE AND CULTURE
+             ========================================== -->
+        <section id="tab3" class="tab-content hidden space-y-8">
+            
+            <!-- Ancient History & Connection to Culture Sections -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8 art-border-top space-y-6">
+                <!-- Ancient History -->
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-ochre-800 bg-ochre-100 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-hourglass-start mr-1"></i> Deep History
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-bark font-serif mt-1">Ancient History</h2>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Aboriginal and Torres Strait Islander peoples have a rich history in Australia. According to the most recent archaeological evidence, Aboriginal peoples have been living on this land for at least 65,000 years, confirming what Aboriginal people have always known — that they are the world's oldest continuous living culture.
+                    </p>
+                    <span class="text-xs text-slate-500 font-semibold block pt-1">— Source: Australian Human Rights Commission</span>
+                </div>
+
+                <hr class="border-amber-200/80">
+
+                <!-- Connection to Culture -->
+                <div class="space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus-700 bg-eucalyptus-100 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-seedling mr-1"></i> Cultural Continuity
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-bark font-serif mt-1">Connection to Culture</h2>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Aboriginal and Torres Strait Islander societies are diverse and have distinct cultural expressions, such as language, customs and beliefs. Aboriginal and Torres Strait Islander Peoples have the right to maintain, control, protect and develop their cultural expressions.
+                    </p>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium italic">
+                        Aboriginal and Torres Strait Islander Peoples' ways of life reflect unique ways of being, knowing, thinking and doing.
+                    </p>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Aboriginal and Torres Strait Islander people belong to the world's oldest continuous cultures. They demonstrate resilience in the maintenance, practice and revitalisation of culture despite the many historic and enduring impacts of colonisation, and they continue to celebrate and share the past, present and future manifestations of their cultures.
+                    </p>
+                    <span class="text-xs text-slate-500 font-semibold block pt-1">— Credit: VCAA Victorian Curriculum, Cross Curriculum Priorities</span>
+                </div>
+            </div>
+
+            <!-- Hero Quote Header -->
+            <div class="bg-gradient-to-r from-bark to-bark-light text-white rounded-2xl p-6 sm:p-8 shadow-lg border-l-8 border-ochre-600 relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 text-8xl font-serif">“</div>
+                <blockquote class="text-xl sm:text-3xl font-serif font-bold text-amber-200 leading-snug mb-3">
+                    "Language is the verbal expression of culture."
+                </blockquote>
+                <p class="text-xs sm:text-sm text-amber-100/80 font-sans tracking-wider uppercase font-semibold">
+                    — Australian Human Rights Commission (2009)
+                </p>
+            </div>
+
+            <!-- Connection to Language -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bark mb-4 font-serif">Connection to Language</h2>
+                
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6">
+                    Language connects First Nations People to their land, culture and ancestors. It is through their language that they see and describe the world around them. When a language is no longer spoken, we aren't just losing words - we are losing a way to see the world.
+                </p>
+
+                <div class="bg-amber-50/90 border-l-4 border-ochre-700 p-5 rounded-r-xl mb-6">
+                    <p class="text-xs font-bold text-ochre-800 uppercase tracking-wider mb-2">Australian Human Rights Commission, Social Justice Report (2009):</p>
+                    <p class="text-slate-800 text-sm sm:text-base italic leading-relaxed font-serif">
+                        "Language and culture are interdependent. It has long been understood that language is the verbal expression of culture. It is the medium through which culture is carried and transferred. Stories, songs and the nuanced meaning of words contain the key to understanding one's world and one's part within it. Strong culture gives the individual a sense of belonging to people and places. For this reason, language and culture are deeply interconnected and core parts of one's identity."
+                    </p>
+                </div>
+
+                <!-- First Languages Australia Video Embed -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-bold text-bark font-serif mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-play-circle text-ochre-600"></i>
+                        Watch: First Languages Australia — The Importance of Language
+                    </h3>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-bark aspect-video group">
+                            <img src="https://img.youtube.com/vi/xtamrf0cfiU/hqdefault.jpg" alt="First Languages Australia video thumbnail" class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition duration-300 group-hover:scale-105 transform">
+                            <div class="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/30 to-transparent flex flex-col justify-between p-4 sm:p-6">
+                                <div class="flex justify-between items-center">
+                                    <span class="bg-red-700/90 text-white text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+                                        <i class="fa-brands fa-youtube text-white"></i> First Languages Australia
+                                    </span>
+                                </div>
+                                <div class="text-center my-auto">
+                                    <a href="https://www.youtube.com/watch?v=xtamrf0cfiU" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl hover:scale-105 transform group/btn">
+                                        <i class="fa-solid fa-play text-xl group-hover/btn:scale-110 transition"></i>
+                                        <span class="text-base sm:text-lg">Watch Language Video</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                    </a>
+                                </div>
+                                <div class="text-xs text-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 backdrop-blur-md bg-black/40 px-3 py-2 rounded-xl border border-white/10">
+                                    <span><i class="fa-solid fa-language text-green-400 mr-1"></i> Language Preservation</span>
+                                    <span class="font-semibold text-amber-300">The Importance of Language</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booklet Prompt -->
+                    <div class="bg-ochre-50 border border-ochre-300 p-4 rounded-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-ochre-800 block mb-1">
+                            <i class="fa-solid fa-book-open mr-1"></i> Booklet Task (in booklet)
+                        </span>
+                        <p class="text-xs sm:text-sm text-slate-800 font-semibold">
+                            After watching: Why is the preservation of First Nations languages important for maintaining culture, identity and connection to Country? Refer to one example from the video in your response.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Where did the languages go? -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <h3 class="text-xl sm:text-2xl font-bold text-bark mb-3 font-serif">Where did the languages go?</h3>
+                
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                    Prior to European settlement, hundreds of languages and dialects were spoken across Australia. Following European settlement many languages were lost due to the assimilation policies of the time and the forced removal of children from their families and communities (the Stolen Generation).
+                </p>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                    People were denied the right to speak their own language. But some languages were spoken in secret and quietly passed on to younger generations.
+                </p>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                    Today, most of the active languages across Australia and the Torres Strait are spoken by the elderly. One hundred are considered endangered, and only 12 are acquired by children as a first language.
+                </p>
+                
+                <!-- Prominent Sleeping Languages Feature Banner -->
+                <div class="my-6 p-6 sm:p-8 bg-gradient-to-br from-bark via-bark-light to-ochre-900 text-sand rounded-2xl border-l-8 border-ochre-500 shadow-xl relative overflow-hidden group">
+                    <div class="absolute -right-4 -bottom-6 opacity-10 text-amber-200 text-9xl font-serif pointer-events-none select-none">”</div>
+                    <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                        <div class="p-4 bg-ochre-800/70 text-amber-300 rounded-2xl text-2xl sm:text-3xl border border-ochre-600/50 shrink-0 shadow-inner">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-lg sm:text-2xl font-serif italic font-semibold leading-relaxed text-amber-100">
+                                “We call languages that haven't been spoken for some time ‘sleeping’, not dead or extinct. This is because something that is sleeping can be woken up again.”
+                            </p>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span class="h-0.5 w-6 bg-amber-400 inline-block rounded-full"></span>
+                                <span class="text-xs sm:text-sm font-bold tracking-wider text-amber-300 uppercase font-sans">
+                                    John Gibbs, AIATSIS
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning through language: In My Blood It Runs -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <h3 class="text-xl sm:text-2xl font-bold text-bark mb-3 font-serif">
+                    Learning through language: In My Blood It Runs
+                </h3>
+
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6">
+                    In the documentary <em>In My Blood It Runs</em> (2019), Dujuan Hoosan, a young Arrernte and Garrwa boy from Alice Springs, learns in two very different environments. At home and on Country, he learns from his family and community, including through Arrernte language and cultural knowledge. At school, he encounters a formal education system in which English is the main language of instruction.
+                </p>
+
+                <!-- Media Link Card -->
+                <div class="mb-6 p-4 bg-slate-900 rounded-2xl text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-red-600 rounded-2xl flex items-center justify-center shrink-0 text-2xl font-bold text-white shadow-md">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-amber-300 font-bold uppercase tracking-wider block">ABC Education Extract</span>
+                            <h4 class="font-bold text-base sm:text-lg text-white font-serif">In My Blood It Runs — First Nations Education</h4>
+                            <p class="text-xs text-slate-300">Comparing learning in language vs formal English classroom environments.</p>
+                        </div>
+                    </div>
+                    <a href="https://www.abc.net.au/education/in-my-blood-it-runs-first-nations-education/13810322" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-amber-500 hover:bg-amber-600 text-bark font-bold px-5 py-3 rounded-xl transition text-sm shrink-0 flex items-center justify-center gap-2">
+                        <span>Watch Extract on ABC</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Booklet Task Questions -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-5 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-ochre-800 block">
+                        <i class="fa-solid fa-book-open mr-1"></i> Booklet Task (in booklet)
+                    </span>
+                    <p class="text-xs text-slate-600 italic">Watch the extract and consider:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
+                        <li>Compare Dujuan's engagement when learning Arrernte with his engagement in the English-language classroom. What differences do you notice in his participation, confidence and connection to what he is learning?</li>
+                        <li>What does this comparison suggest about the relationship between language, culture and engagement in learning? How might learning through one's own language help a student feel a stronger sense of belonging?</li>
+                    </ol>
+                </div>
+
+                <!-- Key Insights Footer -->
+                <div class="mt-8 pt-6 border-t border-slate-200 space-y-4">
+                    <h3 class="text-xl sm:text-2xl font-bold text-bark font-serif flex items-center gap-2">
+                        <i class="fa-solid fa-key text-ochre-600"></i> Key Takeaways
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        There is now a significant body of evidence demonstrating a range of benefits for Indigenous peoples and minority groups when they maintain strong connections with their languages and culture. Having one's mother tongue bestows various social, emotional, employment, cognitive and health advantages. Bilingualism provides yet another layer of advantage for minority language speakers.
+                        <span class="block text-xs font-bold text-slate-500 mt-1">— firstlanguages.org.au</span>
+                    </p>
+
+                    <div class="bg-eucalyptus-50/80 p-4 rounded-xl border border-eucalyptus-200 space-y-2">
+                        <p class="text-xs font-bold text-eucalyptus-800 uppercase tracking-wider">
+                            Associate Professor Jeanine Leane, VATE Teaching First Nations Perspectives:
+                        </p>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-eucalyptus-900 space-y-1 font-medium">
+                            <li>As a language, English categorises and stratifies.</li>
+                            <li>Indigenous languages relate to, and respond to the world around them in a more complex relationship.</li>
+                            <li>Indigenous languages help convey 'who belongs to what people or who belongs to what place'.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3 Navigation Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-amber-200/80">
+                <button onclick="scrollToTop()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-bark font-semibold text-sm transition-all shadow-sm hover:scale-105 transform">
+                    <i class="fa-solid fa-arrow-up text-ochre-700"></i>
+                    <span>Back to Top</span>
+                </button>
+                <button onclick="switchTab('tab4')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-bark hover:bg-bark-light text-amber-200 font-bold text-sm transition-all shadow-md hover:scale-105 transform group">
+                    <span>Next Module: 4. Stolen Generations</span>
+                    <i class="fa-solid fa-arrow-right text-ochre-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 4: STOLEN GENERATIONS
+             ========================================== -->
+        <section id="tab4" class="tab-content hidden space-y-8">
+            
+            <!-- Overview Header -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8 art-border-top">
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700 bg-terracotta-50 px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-clock-rotate-left mr-1"></i> Truth-Telling & History
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bark mt-2 mb-4 font-serif">The Stolen Generations</h2>
+
+                <div class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        The Stolen Generations refers to the many Aboriginal and Torres Strait Islander children who were forcibly removed from their families by Australian government agencies and church missions between approximately 1910 and 1970. This was done under acts of their respective parliaments, which gave the government guardianship of all Indigenous children.
+                    </p>
+                    <p>
+                        The removal of children broke important cultural, spiritual, and family ties and has had a lasting intergenerational impact on the lives and wellbeing of Aboriginal and Torres Strait Islander peoples.
+                    </p>
+
+                    <div class="bg-terracotta-50/90 border-l-4 border-terracotta-700 p-4 rounded-r-xl my-4">
+                        <h4 class="font-bold text-terracotta-900 text-base mb-1">The connection to welfare</h4>
+                        <p class="text-slate-800 text-xs sm:text-sm">
+                            It is crucial to understand that these removals were often carried out by the government welfare system. Policies like the Child Welfare Act allowed the State to remove children based on race, often using the false claim of 'neglect' or 'protection' as the legal justification for separating children from loving families to enforce assimilation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stolen Generations Video Embed -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-bold text-bark font-serif mb-3">
+                        Watch the video and consider the question — what are the Stolen Generations?
+                    </h3>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-bark aspect-video group">
+                            <img src="https://img.youtube.com/vi/5PKXELTiXNE/hqdefault.jpg" alt="Stolen Generations video thumbnail" class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition duration-300 group-hover:scale-105 transform">
+                            <div class="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/30 to-transparent flex flex-col justify-between p-4 sm:p-6">
+                                <div class="flex justify-between items-center">
+                                    <span class="bg-red-700/90 text-white text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+                                        <i class="fa-brands fa-youtube text-white"></i> Stolen Generations
+                                    </span>
+                                </div>
+                                <div class="text-center my-auto">
+                                    <a href="https://www.youtube.com/watch?v=5PKXELTiXNE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl hover:scale-105 transform group/btn">
+                                        <i class="fa-solid fa-play text-xl group-hover/btn:scale-110 transition"></i>
+                                        <span class="text-base sm:text-lg">Watch Stolen Generations Video</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                    </a>
+                                </div>
+                                <div class="text-xs text-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 backdrop-blur-md bg-black/40 px-3 py-2 rounded-xl border border-white/10">
+                                    <span><i class="fa-solid fa-clock-rotate-left text-green-400 mr-1"></i> Historical Overview</span>
+                                    <span class="font-semibold text-amber-300">Intergenerational Impact</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post-Video Discussion Prompt -->
+                    <div class="bg-terracotta-50/90 border-l-4 border-terracotta-700 p-4 sm:p-5 rounded-r-xl shadow-sm flex items-start gap-3">
+                        <i class="fa-solid fa-comments text-terracotta-700 text-lg mt-0.5"></i>
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-terracotta-800 font-bold mb-1">Discussion Prompt</span>
+                            <p class="text-slate-800 text-sm sm:text-base font-semibold leading-relaxed">
+                                What are some examples of propaganda archival footage in this film?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading: Assimilation & Intergenerational Trauma -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b pb-3 mb-4 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-bold text-bark font-serif">
+                        Reading: The Policy of Assimilation & Intergenerational Trauma
+                    </h3>
+                    <span class="text-xs font-bold text-terracotta-700 bg-terracotta-50 px-2.5 py-1 rounded-md border border-terracotta-200">
+                        In booklet
+                    </span>
+                </div>
+
+                <div class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 font-serif bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                    <p>
+                        "The Stolen Generations refers to the Aboriginal and Torres Strait Islander children who were removed from their families between 1910 and 1970… through a policy of assimilation."
+                    </p>
+                    <p>
+                        "Under this policy, the forcible removal of First Nations children was made legal. Assimilation was based on a belief of white superiority and black inferiority… Children were separated from their families and forced to adopt a white culture. They were forbidden to speak their traditional languages or refer to themselves by the names that they were given by their parents."
+                    </p>
+                    <p>
+                        "The forced removal of children created significant intergenerational grief and trauma for Aboriginal and Torres Strait Islander families… The intergenerational trauma felt by First Nations people of the Stolen Generations has been confirmed by medical experts who note a high incidence of post-traumatic stress disorder (PTSD), depression, anxiety and suicide among those affected by the policy."
+                    </p>
+                    <p>
+                        "Also, due to the separation of parent and child, many individuals never experienced healthy family situations. This has continued to impact people through the generations, as these children start their own families."
+                    </p>
+                    <span class="text-xs text-slate-400 block pt-1 font-sans font-semibold">Source: Common Ground — The Stolen Generations</span>
+                </div>
+
+                <!-- Reflection Box -->
+                <div class="mt-6 bg-terracotta-50 border-2 border-terracotta-200 rounded-xl p-5 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-800 block">
+                        <i class="fa-solid fa-book-open mr-1"></i> Reflection in booklet:
+                    </span>
+                    <ul class="list-disc list-inside text-xs sm:text-sm text-slate-800 font-medium space-y-1">
+                        <li>What was the policy of assimilation and what were its aims?</li>
+                        <li>Summarise your understanding of intergenerational trauma.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Archie Roach - Took The Children Away Card -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8 art-border-top">
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700 bg-terracotta-50 px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-music mr-1"></i> Musical Reflection & Truth-Telling
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bark mt-2 mb-2 font-serif">
+                    Archie Roach — "Took The Children Away"
+                </h2>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6">
+                    Archie Roach AM was a landmark Gunditjmara and Bundjalung singer-songwriter whose iconic 1990 anthem <em>"Took The Children Away"</em> gave voice to the lived experience of the Stolen Generations and became an enduring symbol of truth-telling, healing, and justice across Australia.
+                </p>
+
+                <!-- Archie Roach Video Banner -->
+                <div class="space-y-3 mb-6">
+                    <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-bark aspect-video group">
+                        <img src="https://img.youtube.com/vi/IL_DBNkkcSE/hqdefault.jpg" alt="Archie Roach Took The Children Away video thumbnail" class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition duration-300 group-hover:scale-105 transform">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/30 to-transparent flex flex-col justify-between p-4 sm:p-6">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-red-700/90 text-white text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+                                    <i class="fa-brands fa-youtube text-white"></i> Official Music Video
+                                </span>
+                            </div>
+                            <div class="text-center my-auto">
+                                <a href="https://www.youtube.com/watch?v=IL_DBNkkcSE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl hover:scale-105 transform group/btn">
+                                    <i class="fa-solid fa-play text-xl group-hover/btn:scale-110 transition"></i>
+                                    <span class="text-base sm:text-lg">Watch "Took The Children Away"</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                            <div class="text-xs text-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 backdrop-blur-md bg-black/40 px-3 py-2 rounded-xl border border-white/10">
+                                <span><i class="fa-solid fa-music text-amber-400 mr-1"></i> Archie Roach (1990)</span>
+                                <span class="font-semibold text-amber-300">Human Rights Award Winner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion Prompt -->
+                <div class="bg-amber-100/80 border-l-4 border-ochre-700 p-5 rounded-r-2xl mb-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 text-ochre-900 font-bold text-sm uppercase tracking-wider">
+                            <i class="fa-solid fa-comments text-ochre-700"></i> Discussion Prompt
+                        </div>
+                        <p class="text-slate-800 text-sm sm:text-base leading-relaxed font-serif">
+                            The lyrics describe how children were taught “the white man’s ways” and grew up “acting white yet feeling black”. What do these lyrics suggest about the impact of the Stolen Generations on children’s cultural identity and sense of belonging?
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/search?q=took+the+children+away+archie+roach+lyrics" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-ochre-700 hover:bg-ochre-800 text-amber-100 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-sm hover:scale-105 transform">
+                        <i class="fa-solid fa-align-left text-amber-300"></i>
+                        <span>Read Full Lyrics</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                    </a>
+                </div>
+
+                <!-- Booklet Task Box for Song -->
+                <div class="bg-terracotta-50/90 border-2 border-terracotta-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2 text-terracotta-900 font-bold text-base mb-2">
+                        <i class="fa-solid fa-book-open text-terracotta-700"></i>
+                        <span>Booklet Task — Song Analysis (in booklet)</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 italic">
+                        Listen to Archie Roach’s "Took The Children Away" and respond to the following in your booklet:
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-800 list-disc list-inside leading-relaxed font-medium">
+                        <li>How does Archie Roach use storytelling and song to express the personal and collective pain of forced child removal?</li>
+                        <li>Identify key phrases or lyrics in the song that highlight the loss of culture, family bonds, and country.</li>
+                        <li>Why was this song awarded a Human Rights Award, and what impact did it have on Australia's national conversation around truth-telling?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Paul's Story -->
+            <div class="earth-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b pb-3 mb-4 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-bold text-bark font-serif">
+                        Paul's Story — The Stolen Children <span class="text-terracotta-700 text-base font-sans font-normal">(in booklet)</span>
+                    </h3>
+                    <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
+                        Personal Account
+                    </span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 italic mb-4">
+                    From <em>The Stolen Children — Their Stories</em>, edited by Carmel Bird. In this account of his life Paul has expanded on the version that was published in the Report <em>Bringing Them Home</em>.
+                </p>
+
+                <p class="text-slate-700 text-xs sm:text-sm mb-6 bg-amber-50 p-4 rounded-xl border border-amber-200">
+                    This is a story where the colour of the boy's skin and the shape of his face are constantly examined by others in the hope that, by some trick of the light, the boy will emerge as non-Indigenous. When he is reunited with his mother as an adult, he realises that he bears not only his own pain, but also that of his mother.
+                </p>
+
+                <!-- Full Story Text -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-slate-800 text-sm sm:text-base leading-relaxed space-y-4 font-serif shadow-inner">
+                    <p class="font-bold text-terracotta-800 not-italic">
+                        "For eighteen years the State of Victoria referred to me as State Ward No 54321."
+                    </p>
+                    <p>
+                        I was born in May 1964. My mother and I lived together within an inner suburb of Melbourne. At the age of five and a half months, both my mother and I became ill. My Mother took me to the Royal Children's Hospital, where I was admitted.
+                    </p>
+                    <p>
+                        Upon my recovery, the Social Welfare Department of the Royal Children's Hospital persuaded my Mother to board me into St Gabriel's Babies' Home in Balwyn… just until Mum regained her health. If only Mum could've known the secret, deceitful agenda of the State welfare system that was about to be put into motion — eighteen years of forced separation between a loving mother and her son.
+                    </p>
+                    <p>
+                        Early in 1965, I was made a ward of the State. The reason given by the State was that, 'Mother is unable to provide adequate care for her son'.
+                    </p>
+                    <p>
+                        In February 1967, the Country Court of Victoria dispensed with my Mother's consent to adoption. This decision, made under section 67(d) of the Child Welfare Act 1958, was purportedly based on an 'inability to locate mother'. Only paltry attempts had been made to locate her. For example, no attempt was made to find her address through the Aboriginal Welfare Board.
+                    </p>
+                    <p>
+                        I was immediately transferred to Blackburn South Cottages to be assessed for 'suitable adoptive placement'. When my Mother came for one of her visits, she found an empty cot. With the stroke of a pen, my Mother's Heart and Spirit had been shattered. Later, she was to describe this to me as one of the 'darkest days of her life'.
+                    </p>
+                    <p>
+                        Repeated requests about my whereabouts were rejected. All her cries for help fell on deaf ears by a Government who had stolen her son, and who had decided 'they' knew what was best for this so-called part-Aboriginal boy.
+                    </p>
+                    <p>
+                        In October 1967 I was placed with a family for adoption. This placement was a dismal failure, lasting only seven months. This family rejected me, and requested my removal, claiming in their words that I was unresponsive, dull, and that my so-called deficiencies were unacceptable. In the Medical Officer's report on my file there is a comment that Mrs A 'compared him unfavourably with her friends' children and finds his deficiencies an embarrassment, eg, at coffee parties'.
+                    </p>
+                    <p>
+                        Upon removal, I was placed at the Gables Orphanage in Kew, where I was institutionalised for a further two years. Within this two years, I can clearly remember being withdrawn and frightened, and remember not talking to anyone for days on end.
+                    </p>
+                    <p>
+                        I clearly remember being put in line-ups every fortnight, where prospective foster parents would view all the children. I was always left behind. I remember people coming to the Gables and taking me to their homes on weekends, but I would always be brought back. Apparently I wasn't quite the child they were looking for.
+                    </p>
+                    <p>
+                        The Gables knew my dark complexion was a problem, …
+                    </p>
+                </div>
+
+                <!-- Reflection Prompts Box -->
+                <div class="mt-6 bg-ochre-50 border-2 border-ochre-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2 text-ochre-800 font-bold text-base mb-3">
+                        <i class="fa-solid fa-pen-nib text-ochre-700"></i>
+                        <span>Reflection Prompts (in booklet)</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 italic">
+                        Choose one of the following prompts to respond to in your hard-copy booklet:
+                    </p>
+                    <div class="space-y-4 text-xs sm:text-sm text-slate-800 font-medium">
+                        <div class="bg-white p-4 rounded-xl border border-ochre-200">
+                            <p class="leading-relaxed">
+                                <strong>Prompt A:</strong> How does Paul’s story help you understand the lasting impact of the Stolen Generations on both children and their families? Use specific details from his account to explain how the actions of the welfare system affected Paul’s identity, his relationship with his mother, and their lives.
+                            </p>
+                        </div>
+                        <div class="text-center font-bold text-ochre-700 text-xs uppercase tracking-widest">— OR —</div>
+                        <div class="bg-white p-4 rounded-xl border border-ochre-200">
+                            <p class="leading-relaxed">
+                                <strong>Prompt B:</strong> How does Paul’s story challenge the idea that children were removed from their families for their own protection? Refer to specific details from his account to explain how government policies and decisions affected Paul and his mother.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4 Navigation Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-amber-200/80">
+                <button onclick="scrollToTop()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-bark font-semibold text-sm transition-all shadow-sm hover:scale-105 transform">
+                    <i class="fa-solid fa-arrow-up text-ochre-700"></i>
+                    <span>Back to Top</span>
+                </button>
+                <button onclick="switchTab('tab1')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-bark hover:bg-bark-light text-amber-200 font-bold text-sm transition-all shadow-md hover:scale-105 transform group">
+                    <span>Return to: 1. Wominjeka</span>
+                    <i class="fa-solid fa-rotate-left text-ochre-400 group-hover:-rotate-45 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bark text-sand border-t-4 border-ochre-700 mt-12 py-8 relative">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+            <p class="text-sm font-serif font-bold text-amber-200">
+                First Nations Voices — Year 9 English Companion Website
+            </p>
+            <p class="text-xs text-ochre-200/80">
+                McKinnon Secondary College • Designed for deep listening, respect, and classroom discussion.
+            </p>
+            <p class="text-[11px] text-slate-400 pt-2">
+                Aboriginal and Torres Strait Islander viewers are advised that this website may contain references to deceased persons.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Deactivate all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab content
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+            }
+
+            // Activate clicked tab button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
